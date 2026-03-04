@@ -1,0 +1,186 @@
+/* General Body and Layout */
+body {
+    font-family: Arial, sans-serif;
+    background: #ff08ff;
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Container for Task Manager */
+.container {
+    background: rgb(219, 219, 219);
+    padding: 20px;
+    width: 100%;
+    max-width: 500px; /* Adjust for larger screens */
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.container:hover {
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2); /* Subtle hover effect for the container */
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Input Section (Task Input and Button) */
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+/* Task Input Field */
+input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4CAF50; /* Green border on focus */
+}
+
+/* Add Task Button */
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+    border: none;
+    background: #211261;
+    color: rgb(255, 255, 255);
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.1s ease-in-out;
+}
+
+button:hover {
+    background: #45a049;
+    transform: scale(1.05); /* Slight scaling effect on hover */
+}
+
+button:active {
+    transform: scale(1); /* Reset scale on click */
+}
+
+/* Task List */
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+li:hover {
+    background-color: #f1f1f1; /* Light hover effect */
+    transform: translateX(5px); /* Subtle slide effect on hover */
+}
+
+/* Completed Task Style */
+li.completed span {
+    text-decoration: line-through;
+    color: gray;
+}
+
+/* Delete Button */
+.delete-btn {
+    background: #ca0076;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease-in-out;
+}
+
+.delete-btn:hover {
+    background: #000000;
+    transform: scale(1.1); /* Scale effect on hover */
+}
+
+.delete-btn:active {
+    transform: scale(1); /* Reset scale on click */
+}
+
+/* Empty State */
+.empty {
+    text-align: center;
+    color: gray;
+    font-style: italic;
+}
+
+/* Task Counter */
+#taskCounter {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+/* Filter Section */
+.filter-section {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Filter Button */
+.filter-btn {
+    padding: 6px 10px;
+    background: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease-in-out;
+}
+
+.filter-btn:hover {
+    background: #e67e22;
+    transform: scale(1.05); /* Slight scaling effect on hover */
+}
+
+.filter-btn:active {
+    transform: scale(1); /* Reset scale on click */
+}
+
+/* Responsive Styles */
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        padding: 10px;
+    }
+
+    input {
+        flex: 0 0 70%; /* Reduce input field size on small screens */
+    }
+
+    button {
+        flex: 0 0 25%; /* Adjust button size on small screens */
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-btn {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+}
